@@ -1,6 +1,8 @@
 # Dandelion
 
-A native SwiftUI password generator for iOS and macOS. The app display name is `random`.
+A native SwiftUI password generator for iOS and macOS.
+
+<img src="assets/dandelion-icon.png" width="128" alt="Dandelion">
 
 ## Features
 
@@ -21,12 +23,18 @@ Dandelion/
   Views/ContentView.swift            Main view container
   Views/OptionsView.swift            Options page
   Views/PasswordListView.swift       Password list + copy/refresh
-  Assets.xcassets/                   App icon / accent color placeholders
+  Assets.xcassets/                   App icon / accent color
 DandelionTests/
   DandelionServiceTests.swift        Unit tests
+assets/
+  dandelion-icon.png                 Project icon (source artwork)
+scripts/
+  make-icon.swift                    Regenerates assets/dandelion-icon.png
 project.yml                          XcodeGen project spec
 Dandelion.xcodeproj                  Generated Xcode project
 ```
+
+Project icon: `assets/dandelion-icon.png`, regenerated with `swift scripts/make-icon.swift`.
 
 ## Building
 
@@ -38,7 +46,7 @@ xcodegen generate
 open Dandelion.xcodeproj
 ```
 
-Two targets are produced: `Dandelion-iOS` and `Dandelion-macOS`, sharing the same source folder. The app's display name is `random`.
+Two targets are produced: `Dandelion-iOS` and `Dandelion-macOS`, sharing the same source folder. The app's display name is `Dandelion`.
 
 ## Testing
 

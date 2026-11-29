@@ -7,6 +7,12 @@ final class PasswordStore: ObservableObject {
 
     @Published private(set) var preset: PasswordPreset = .standard
 
+    @Published var language: AppLanguage = AppLanguage(rawValue: UserDefaults.standard.string(forKey: "appLanguage") ?? "") ?? .zh {
+        didSet {
+            UserDefaults.standard.set(language.rawValue, forKey: "appLanguage")
+        }
+    }
+
     private var optionsCancellable: AnyCancellable?
     private var presetCancellable: AnyCancellable?
 
@@ -43,5 +49,9 @@ final class PasswordStore: ObservableObject {
             return
         }
         passwords = PasswordGeneratorService.generate(options: options)
+    }
+
+    func t(_ zh: String, _ en: String) -> String {
+        language == .zh ? zh : en
     }
 }

@@ -4,7 +4,7 @@ Project-local instructions for working in this repository.
 
 ## Project
 
-`Dandelion` is a native SwiftUI password generator for iOS and macOS. Its app display name is `random`. See `README.md` for structure and build instructions.
+`Dandelion` is a native SwiftUI password generator for iOS and macOS. Its app display name is `Dandelion`. See `README.md` for structure and build instructions.
 
 ## Working conventions
 

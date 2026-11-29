@@ -114,7 +114,7 @@ struct PasswordListView: View {
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 28)
-        .background(Color.white)
+        .background(Color(nsColor: .windowBackgroundColor).opacity(0.92))
         .onAppear {
             if store.passwords.isEmpty { store.regenerate() }
         }

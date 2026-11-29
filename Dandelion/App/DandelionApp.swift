@@ -11,7 +11,7 @@ struct DandelionApp: App {
         }
         #if os(macOS)
         .windowResizability(.contentSize)
-        .defaultSize(width: 1000, height: 700)
+        .defaultSize(width: 720, height: 520)
         .windowStyle(.hiddenTitleBar)
         #endif
     }

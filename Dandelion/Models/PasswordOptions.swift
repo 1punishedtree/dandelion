@@ -59,6 +59,19 @@ enum PasswordPreset: String, CaseIterable, Identifiable {
         }
     }
 
+    func title(language: AppLanguage) -> String {
+        switch self {
+        case .standard:
+            return language == .zh ? "标准" : "Standard"
+        case .readable:
+            return language == .zh ? "可读" : "Readable"
+        case .strong:
+            return language == .zh ? "强密码" : "Strong"
+        case .custom:
+            return language == .zh ? "自定义" : "Custom"
+        }
+    }
+
     static func detect(from options: PasswordOptions) -> PasswordPreset {
         if options == PasswordPreset.standard.options {
             return .standard

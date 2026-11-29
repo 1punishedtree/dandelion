@@ -21,12 +21,12 @@ targets:
       - path: Dandelion
     settings:
       base:
-        PRODUCT_NAME: random
+        PRODUCT_NAME: Dandelion
         PRODUCT_MODULE_NAME: Dandelion
         PRODUCT_BUNDLE_IDENTIFIER: com.pg.Dandelion
         TARGETED_DEVICE_FAMILY: "1,2"
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        INFOPLIST_KEY_CFBundleDisplayName: random
+        INFOPLIST_KEY_CFBundleDisplayName: Dandelion
         INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         CODE_SIGN_STYLE: Automatic
 
@@ -37,10 +37,10 @@ targets:
       - path: Dandelion
     settings:
       base:
-        PRODUCT_NAME: random
+        PRODUCT_NAME: Dandelion
         PRODUCT_MODULE_NAME: Dandelion
         PRODUCT_BUNDLE_IDENTIFIER: com.pg.Dandelion
-        INFOPLIST_KEY_CFBundleDisplayName: random
+        INFOPLIST_KEY_CFBundleDisplayName: Dandelion
         INFOPLIST_KEY_NSHumanReadableCopyright: ""
         COMBINE_HIDPI_IMAGES: YES
         ENABLE_HARDENED_RUNTIME: YES
