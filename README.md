@@ -1,8 +1,14 @@
 # Dandelion
 
-A native SwiftUI password generator for iOS and macOS.
+<p align="center">
+  <img src="assets/dandelion-icon.png" width="128" alt="Dandelion">
+</p>
 
-<img src="assets/dandelion-icon.png" width="128" alt="Dandelion">
+<p align="center">
+  <strong>English</strong> | <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+A native SwiftUI password generator for iOS and macOS.
 
 ## Features
 
