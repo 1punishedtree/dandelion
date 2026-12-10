@@ -146,29 +146,73 @@ struct PasswordListView: View {
     #endif
 
     private var passwordList: some View {
-        List(store.passwords, id: \.self) { password in
-            Button {
-                copy(password)
-            } label: {
-                HStack {
-                    Text(password)
-                        .font(.system(.body, design: .monospaced))
-                        .privacySensitive()
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                HStack(alignment: .top) {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(store.t("你的新密码", "Your passwords"))
+                            .font(.system(size: 29, weight: .bold, design: .rounded)).tracking(-0.7)
+                            .foregroundStyle(DandelionStyle.ink)
+                        Text(store.t("点按任意一项即可复制", "Tap any password to copy"))
+                            .font(.subheadline).foregroundStyle(DandelionStyle.muted)
+                    }
                     Spacer()
-                    if copiedPassword == password {
-                        Image(systemName: "checkmark.circle.fill")
-                            .foregroundStyle(.green)
+                    Button(action: regenerate) {
+                        Image(systemName: "arrow.clockwise")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(DandelionStyle.ink)
+                            .frame(width: 42, height: 42)
+                            .background(.white, in: Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(store.t("重新生成", "Regenerate"))
+                }
+                DandelionCard {
+                    VStack(alignment: .leading, spacing: 16) {
+                        HStack {
+                            Label(store.t("随机生成", "Generated"), systemImage: "sparkles")
+                                .font(.subheadline.weight(.medium)).foregroundStyle(DandelionStyle.muted)
+                            Spacer()
+                            Text("\(store.passwords.count) \(store.t("个", "items"))")
+                                .font(.caption.weight(.medium)).foregroundStyle(DandelionStyle.muted)
+                        }
+                        ForEach(Array(store.passwords.enumerated()), id: \.element) { index, password in
+                            Button { withAnimation(.easeInOut(duration: 0.2)) { copy(password) } } label: {
+                                HStack(spacing: 12) {
+                                    Text(password).font(.system(size: 15, weight: .medium, design: .monospaced))
+                                        .foregroundStyle(DandelionStyle.ink).lineLimit(1).minimumScaleFactor(0.65)
+                                        .privacySensitive()
+                                    Spacer(minLength: 0)
+                                    if copiedPassword == password {
+                                        Image(systemName: "checkmark")
+                                            .font(.system(size: 13, weight: .bold)).foregroundStyle(DandelionStyle.blue)
+                                            .transition(.opacity.combined(with: .scale))
+                                    } else {
+                                        Image(systemName: "doc.on.doc")
+                                            .font(.system(size: 13, weight: .medium)).foregroundStyle(DandelionStyle.muted)
+                                    }
+                                }
+                                .padding(.horizontal, 14).padding(.vertical, 15)
+                                .background(DandelionStyle.inset, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(store.t("复制密码", "Copy password"))
+                            .accessibilityHint(password)
+                            .contextMenu { Button(store.t("复制", "Copy")) { copy(password) }; Button(store.t("重新生成", "Regenerate")) { regenerate() } }
+                        }
                     }
                 }
+                HStack(spacing: 7) {
+                    Image(systemName: "lock.shield.fill").foregroundStyle(DandelionStyle.success)
+                    Text(store.t("密码仅保存在此设备上", "Your passwords stay on this device"))
+                        .foregroundStyle(DandelionStyle.muted)
+                }
+                .font(.caption).frame(maxWidth: .infinity).padding(.top, 2)
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel("复制密码")
-            .accessibilityHint("将密码复制到剪贴板")
-            .contextMenu {
-                Button("复制") { copy(password) }
-                Button("重新生成") { regenerate() }
-            }
+            .padding(.horizontal, 18).padding(.top, 12).padding(.bottom, 28)
         }
+        .background(DandelionStyle.stage.ignoresSafeArea())
     }
 
     private var emptyState: some View {

@@ -13,6 +13,7 @@
 		36985629ADEBC51C917BB31D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1F815E92B652911639F9320A /* Assets.xcassets */; };
 		3BDA50700BD5FA132F28664D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B5B9C7D860A3407F33710A1 /* ContentView.swift */; };
 		3D6D1641D96E09FFA3380C23 /* DandelionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A0B65FE662895428D19727E /* DandelionApp.swift */; };
+		4DF03B106F83C3DC0A9583F6 /* DandelionStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3331D59B6335BA923D4B869 /* DandelionStyle.swift */; };
 		5063EF50D49D13232ED6A6FE /* PasswordGeneratorService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43DC3273EF9F843BA726328B /* PasswordGeneratorService.swift */; };
 		5760EEE0DD4F3A8C44CE9C9B /* PasswordStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 541C0FA2040C66161746E5E7 /* PasswordStore.swift */; };
 		6E20C4C97B33C8FC49E81D60 /* PasswordListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F1564A64DECD22957EC5EE /* PasswordListView.swift */; };
@@ -25,6 +26,7 @@
 		D123A105B79EA68EF7DDA077 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21DC8565CF4658AC0989BDDD /* Localization.swift */; };
 		D57A22CF02066F2042705341 /* DandelionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A0B65FE662895428D19727E /* DandelionApp.swift */; };
 		ED211EFD70CFDBF572876C5B /* PasswordStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 541C0FA2040C66161746E5E7 /* PasswordStore.swift */; };
+		EE8AB215E2CD3CA90EAA0D5F /* DandelionStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3331D59B6335BA923D4B869 /* DandelionStyle.swift */; };
 		F7BEFADFDFB8C02B1D121C05 /* OptionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B23A501E13766D799023E74 /* OptionsView.swift */; };
 /* End PBXBuildFile section */
 
@@ -51,6 +53,7 @@
 		7740DE6DD6679BBE73D59122 /* DandelionServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DandelionServiceTests.swift; sourceTree = "<group>"; };
 		7B23A501E13766D799023E74 /* OptionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionsView.swift; sourceTree = "<group>"; };
 		89CA581156087BAE968CE739 /* PasswordOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordOptions.swift; sourceTree = "<group>"; };
+		F3331D59B6335BA923D4B869 /* DandelionStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DandelionStyle.swift; sourceTree = "<group>"; };
 		FD7ADA81F651CDEBCD7BC78B /* DandelionTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DandelionTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -59,6 +62,7 @@
 			isa = PBXGroup;
 			children = (
 				1B5B9C7D860A3407F33710A1 /* ContentView.swift */,
+				F3331D59B6335BA923D4B869 /* DandelionStyle.swift */,
 				7B23A501E13766D799023E74 /* OptionsView.swift */,
 				27F1564A64DECD22957EC5EE /* PasswordListView.swift */,
 			);
@@ -251,6 +255,7 @@
 			files = (
 				3BDA50700BD5FA132F28664D /* ContentView.swift in Sources */,
 				D57A22CF02066F2042705341 /* DandelionApp.swift in Sources */,
+				EE8AB215E2CD3CA90EAA0D5F /* DandelionStyle.swift in Sources */,
 				261030646EEB2D2278B50B65 /* Localization.swift in Sources */,
 				894C1C0FEF9931BB3CDF2D5A /* OptionsView.swift in Sources */,
 				0835616C04E84FB8B3E71A6B /* PasswordGeneratorService.swift in Sources */,
@@ -266,6 +271,7 @@
 			files = (
 				9E982E9E6334655CF8D9C9A0 /* ContentView.swift in Sources */,
 				3D6D1641D96E09FFA3380C23 /* DandelionApp.swift in Sources */,
+				4DF03B106F83C3DC0A9583F6 /* DandelionStyle.swift in Sources */,
 				D123A105B79EA68EF7DDA077 /* Localization.swift in Sources */,
 				F7BEFADFDFB8C02B1D121C05 /* OptionsView.swift in Sources */,
 				5063EF50D49D13232ED6A6FE /* PasswordGeneratorService.swift in Sources */,

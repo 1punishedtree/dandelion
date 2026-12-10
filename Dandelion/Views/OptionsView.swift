@@ -69,58 +69,89 @@ struct OptionsView: View {
         }
         #else
         NavigationStack {
-            Form {
-                Section(store.t("预设", "Presets")) {
-                    Picker(store.t("预设", "Presets"), selection: Binding(get: {
-                        store.preset
-                    }, set: { store.applyPreset($0) })) {
-                        ForEach(PasswordPreset.allCases, id: \.self) { preset in
-                            Text(preset.title(language: store.language)).tag(preset)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(store.t("为你的密码设定规则", "Make it yours"))
+                            .font(.system(size: 29, weight: .bold, design: .rounded)).tracking(-0.7)
+                            .foregroundStyle(DandelionStyle.ink)
+                        Text(store.t("选择偏好，密码会即时更新。", "Choose your preferences. Passwords update instantly."))
+                            .font(.subheadline).foregroundStyle(DandelionStyle.muted)
+                    }.padding(.horizontal, 4)
+                    DandelionCard {
+                        VStack(alignment: .leading, spacing: 14) {
+                            sectionTitle(store.t("预设", "Presets"))
+                            Picker(store.t("预设", "Presets"), selection: Binding(get: { store.preset }, set: { store.applyPreset($0) })) {
+                                ForEach(PasswordPreset.allCases, id: \.self) { preset in Text(preset.title(language: store.language)).tag(preset) }
+                            }.pickerStyle(.segmented)
                         }
                     }
-                    .pickerStyle(.segmented)
-                }
-                Section(store.t("密码策略", "Password Policy")) {
-                    Toggle(store.t("大写字母 (A-Z)", "Uppercase (A-Z)"), isOn: $store.options.includeUppercase)
-                    Toggle(store.t("小写字母 (a-z)", "Lowercase (a-z)"), isOn: $store.options.includeLowercase)
-                    Toggle(store.t("数字 (0-9)", "Numbers (0-9)"), isOn: $store.options.includeNumbers)
-                    Toggle(store.t("特殊符号 (!@#...)", "Symbols (!@#...)"), isOn: $store.options.includeSymbols)
-                    Toggle(store.t("排除易混淆字符 (O/0/I/l)", "Exclude ambiguous characters (O/0/I/l)"), isOn: $store.options.excludeAmbiguousCharacters)
-                    Picker(store.t("符号集合", "Symbol Set"), selection: $store.options.symbolSet) {
-                        Text(store.t("基础", "Basic")).tag(PasswordOptions.SymbolSet.basic)
-                        Text(store.t("扩展", "Extended")).tag(PasswordOptions.SymbolSet.extended)
+                    DandelionCard {
+                        VStack(alignment: .leading, spacing: 2) {
+                            sectionTitle(store.t("字符类型", "Characters")).padding(.bottom, 8)
+                            settingToggle(store.t("大写字母", "Uppercase"), detail: "A–Z", isOn: $store.options.includeUppercase)
+                            settingToggle(store.t("小写字母", "Lowercase"), detail: "a–z", isOn: $store.options.includeLowercase)
+                            settingToggle(store.t("数字", "Numbers"), detail: "0–9", isOn: $store.options.includeNumbers)
+                            settingToggle(store.t("特殊符号", "Symbols"), detail: "!@#…", isOn: $store.options.includeSymbols)
+                            settingToggle(store.t("排除易混淆字符", "Exclude ambiguous"), detail: "O / 0 / I / l", isOn: $store.options.excludeAmbiguousCharacters)
+                            Divider().padding(.vertical, 8)
+                            HStack { Text(store.t("符号集合", "Symbol set")); Spacer(); Picker("", selection: $store.options.symbolSet) { Text(store.t("基础", "Basic")).tag(PasswordOptions.SymbolSet.basic); Text(store.t("扩展", "Extended")).tag(PasswordOptions.SymbolSet.extended) }.labelsHidden().fixedSize() }
+                                .font(.subheadline).disabled(!store.options.includeSymbols)
+                        }
                     }
-                    .disabled(!store.options.includeSymbols)
-                }
-                Section(store.t("密码长度", "Password Length")) {
-                    Stepper(value: $store.options.length, in: PasswordOptions.lengthRange) {
-                        LabeledContent(store.t("长度", "Length"), value: "\(store.options.length)")
+                    DandelionCard {
+                        VStack(alignment: .leading, spacing: 14) {
+                            sectionTitle(store.t("生成数量", "Generation"))
+                            settingStepper(store.t("密码长度", "Length"), value: $store.options.length, bounds: PasswordOptions.lengthRange, suffix: store.t("位", "chars"))
+                            Divider()
+                            settingStepper(store.t("密码数量", "Count"), value: $store.options.count, bounds: PasswordOptions.countRange, suffix: store.t("个", "passwords"))
+                        }
+                    }
+                    DandelionCard {
+                        VStack(alignment: .leading, spacing: 12) {
+                            sectionTitle(store.t("剪贴板", "Clipboard"))
+                            settingToggle(store.t("复制后自动清除", "Auto-clear after copy"), detail: nil, isOn: $store.options.autoClearClipboard)
+                            settingStepper(store.t("清除延迟", "Clear after"), value: $store.options.clipboardClearDelaySeconds, bounds: 5...120, step: 5, suffix: store.t("秒", "sec"))
+                                .disabled(!store.options.autoClearClipboard)
+                        }
+                    }
+                    DandelionCard {
+                        VStack(alignment: .leading, spacing: 12) {
+                            sectionTitle(store.t("语言", "Language"))
+                            Picker(store.t("语言", "Language"), selection: $store.language) { Text("中文").tag(AppLanguage.zh); Text("English").tag(AppLanguage.en) }.pickerStyle(.segmented)
+                        }
                     }
                 }
-                Section(store.t("密码数量", "Password Count")) {
-                    Stepper(value: $store.options.count, in: PasswordOptions.countRange) {
-                        LabeledContent(store.t("数量", "Count"), value: "\(store.options.count)")
-                    }
-                }
-                Section(store.t("剪贴板", "Clipboard")) {
-                    Toggle(store.t("复制后自动清除", "Auto-clear after copy"), isOn: $store.options.autoClearClipboard)
-                    Stepper(value: $store.options.clipboardClearDelaySeconds, in: 5...120, step: 5) {
-                        LabeledContent(store.t("清除延迟", "Clear Delay"), value: store.t("\(store.options.clipboardClearDelaySeconds) 秒", "\(store.options.clipboardClearDelaySeconds)s"))
-                    }
-                    .disabled(!store.options.autoClearClipboard)
-                }
-                Section(store.t("语言", "Language")) {
-                    Picker(store.t("语言", "Language"), selection: $store.language) {
-                        Text("中文").tag(AppLanguage.zh)
-                        Text("English").tag(AppLanguage.en)
-                    }
-                    .pickerStyle(.segmented)
-                }
+                .padding(.horizontal, 18).padding(.top, 12).padding(.bottom, 28)
             }
-            .formStyle(.grouped)
-            .navigationTitle(store.t("选项", "Options"))
+            .background(DandelionStyle.stage.ignoresSafeArea())
+            .toolbar(.hidden, for: .navigationBar)
         }
         #endif
+    }
+
+    private func sectionTitle(_ title: String) -> some View {
+        Text(title).font(.system(.headline, design: .rounded)).foregroundStyle(DandelionStyle.ink)
+    }
+
+    private func settingToggle(_ title: String, detail: String?, isOn: Binding<Bool>) -> some View {
+        HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.subheadline).foregroundStyle(DandelionStyle.ink)
+                if let detail { Text(detail).font(.caption).foregroundStyle(DandelionStyle.muted).monospaced() }
+            }
+            Spacer()
+            Toggle(title, isOn: isOn).labelsHidden().tint(DandelionStyle.success)
+        }.padding(.vertical, 5)
+    }
+
+    private func settingStepper(_ title: String, value: Binding<Int>, bounds: ClosedRange<Int>, step: Int = 1, suffix: String) -> some View {
+        HStack {
+            Text(title).font(.subheadline).foregroundStyle(DandelionStyle.ink)
+            Spacer()
+            Text("\(value.wrappedValue) \(suffix)").font(.subheadline.monospacedDigit()).foregroundStyle(DandelionStyle.muted)
+            Stepper(title, value: value, in: bounds, step: step).labelsHidden().fixedSize()
+        }
     }
 
     #if os(macOS)
